@@ -1,0 +1,11 @@
+{
+  "scan_scope": "Public export text and file inventory; pattern scan plus content review, not a guarantee against all sensitive data.",
+  "files_scanned": 51,
+  "host_paths_found": 0,
+  "internal_names_found": 0,
+  "historical_runtime_ids_found": 0,
+  "credential_pattern_matches": 0,
+  "runtime_databases_and_bytecode_included": false,
+  "original_files_verified_unchanged": 132,
+  "original_integrity_digest_matches": true
+}

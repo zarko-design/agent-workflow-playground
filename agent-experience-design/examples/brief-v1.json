@@ -1,0 +1,12 @@
+{
+  "problem": "Operators do not recognize the document review opportunity.",
+  "goal": "Show Start review while submissions are open.",
+  "scope": ["Contextual review prompt only"],
+  "preserve": ["Settings", "Timing", "Layouts", "Saved records"],
+  "constraints": ["Illustrative isolated task; do not edit the actual game."],
+  "acceptance_criteria": [
+    {"id": "cue", "description": "Show Start review during the open submission window."},
+    {"id": "lifecycle", "description": "Hide the cue during pause and retry."}
+  ],
+  "deliverable": "A submission report with evidence and limitations."
+}

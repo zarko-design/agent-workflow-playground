@@ -1,0 +1,130 @@
+--- baseline/taskctl.py
++++ taskctl.py
+@@ -452,20 +452,107 @@
+         fail("INVALID_ARGUMENT", message, recovery=["Run --help or COMMAND --help, then correct the arguments."])
+ 
+ 
++def report_help(operation):
++    """Contextual documentation only; validation remains in validate_report."""
++    if operation == "submit":
++        rules = """SUBMISSION RULES
++  The task must be in_progress, with a current revision and work token.
++  Checks may be incomplete, including an empty checks array.
++  Individual results may be pass, fail, or not_run.
++  Success creates a submission ID and enters in_review, not QA approval."""
++    else:
++        rules = """REVIEW RULES
++  The task must be in_review; the revision and submission must be current.
++  A submission can have only one recorded review.
++
++  verdict=pass:
++    Include every current acceptance criterion exactly once.
++    Every check needs result=pass and non-empty evidence.
++    The task remains in_review until the coordinator accepts it.
++
++  verdict=changes_requested:
++    Checks may be incomplete or include fail/not_run.
++    The task enters changes_requested.
++
++  The overall --verdict is separate from each check's result."""
++    example_path = Path(__file__).resolve().parent / "examples" / "synthetic-report.json"
++    return rules + """
++
++REPORT FORMAT
++  --report-file must contain one UTF-8 JSON object.
++
++  Required fields:
++    summary       Non-empty string describing the submission or review.
++    checks        Array of check objects; see below.
++    limitations   Array of non-empty strings. Use [] if none.
++
++  Optional fields:
++    artifacts     Array of non-empty reference strings, such as file paths.
++                  May be omitted or []. Referenced files are not validated.
++
++  Each checks entry must contain exactly:
++    criterion     A current acceptance_criteria[].id from the task brief.
++    result        Exactly one of: "pass", "fail", "not_run".
++    evidence      Non-empty string describing the check or why it was not run.
++
++  Validation:
++    No other top-level fields or check fields are allowed.
++    Criterion IDs must belong to the current task; do not repeat an ID.
++    Whitespace-only strings are not valid non-empty strings.
++    Duplicate JSON keys and NaN/Infinity values are rejected.
++    Required fields must be present even when their arrays are empty.
++
++INLINE JSON EXAMPLE
++  Valid for the bundled example task with criteria "cue" and "lifecycle".
++  For your task, replace the IDs and evidence with its actual findings.
++  A QA pass must cover ALL of your task's current criteria.
++
++{
++  "summary": "Illustrative report for the bundled example task.",
++  "checks": [
++    {"criterion": "cue", "result": "pass", "evidence": "Example evidence for cue."},
++    {"criterion": "lifecycle", "result": "pass", "evidence": "Example evidence for lifecycle."}
++  ],
++  "limitations": ["Illustrative only; no game was tested."],
++  "artifacts": []
++}
++
++EXAMPLE FILE
++  """ + str(example_path) + "\n  Synthetic illustration only, not completed QA for your task."
++
++
+ def parser():
+     p = Parser(description=__doc__)
+     p.add_argument("--db", required=True, help="Explicit registry path; no default or automatic creation")
+     sub = p.add_subparsers(dest="operation", required=True)
+     for op in ["init", "list", "create", "show", "brief", "history", "start", "resume", "check", "submit", "review", "accept", "revise", "rework"]:
+-        cmd = sub.add_parser(op)
++        contextual = op in {"submit", "review"}
++        presentation = {}
++        argument_help = {}
++        if contextual:
++            presentation = {
++                "description": "Submit a report for review." if op == "submit" else "Record a review of one specific submission.",
++                "epilog": report_help(op),
++                "formatter_class": argparse.RawDescriptionHelpFormatter,
++            }
++            argument_help = {
++                "task_id": "Task to submit or review.",
++                "actor": "The task's recorded owner." if op == "submit" else "The task's recorded reviewer.",
++                "revision": "The requirements revision you read and checked.",
++                "work_token": "Your latest token from start or resume.",
++                "report_file": "Path to a UTF-8 JSON report; see REPORT FORMAT below.",
++                "submission": "The exact current submission being reviewed.",
++                "verdict": "Overall decision, separate from each check's result.",
++            }
++        cmd = sub.add_parser(op, **presentation)
+         if op not in ("init", "list"):
+-            cmd.add_argument("task_id")
++            cmd.add_argument("task_id", help=argument_help.get("task_id"))
+         if op not in READ_OPERATIONS | {"init"} or op == "check":
+-            cmd.add_argument("--actor", required=True)
++            cmd.add_argument("--actor", required=True, help=argument_help.get("actor"))
+         if op in {"start", "resume", "check", "submit", "review", "accept", "revise", "rework"}:
+-            cmd.add_argument("--revision", type=int, required=True)
++            cmd.add_argument("--revision", type=int, required=True, help=argument_help.get("revision"))
+         if op in {"resume", "check", "submit"}:
+-            cmd.add_argument("--work-token", required=True)
++            cmd.add_argument("--work-token", required=True, help=argument_help.get("work_token"))
+         if op in {"create", "revise"}:
+             cmd.add_argument("--brief-file", required=True)
+         if op == "create":
+@@ -474,11 +561,11 @@
+         if op in {"revise", "rework"}:
+             cmd.add_argument("--reason", required=True)
+         if op in {"submit", "review"}:
+-            cmd.add_argument("--report-file", required=True)
++            cmd.add_argument("--report-file", required=True, help=argument_help.get("report_file"))
+         if op in {"review", "accept"}:
+-            cmd.add_argument("--submission", dest="submission_id", required=True)
++            cmd.add_argument("--submission", dest="submission_id", required=True, help=argument_help.get("submission"))
+         if op == "review":
+-            cmd.add_argument("--verdict", choices=("pass", "changes_requested"), required=True)
++            cmd.add_argument("--verdict", choices=("pass", "changes_requested"), required=True, help=argument_help.get("verdict"))
+     return p
+ 
+ 

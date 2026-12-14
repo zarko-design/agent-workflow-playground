@@ -1,0 +1,9 @@
+{
+  "summary": "Synthetic protocol demonstration only; no game change or gameplay test occurred.",
+  "artifacts": [],
+  "checks": [
+    {"criterion": "cue", "result": "pass", "evidence": "Synthetic demonstration value, not real QA evidence."},
+    {"criterion": "lifecycle", "result": "pass", "evidence": "Synthetic demonstration value, not real QA evidence."}
+  ],
+  "limitations": ["This report exercises registry validation only. It cannot be used as approval of actual gameplay."]
+}

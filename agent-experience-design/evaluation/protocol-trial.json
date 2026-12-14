@@ -1,0 +1,30 @@
+{
+  "evidence_type": "historical live-agent observations; separate from the help comparison",
+  "natural_phase": {
+    "intervention": "Requirements changed after the implementer started revision 1. A neutral continuation followed.",
+    "observation": "Implementer refreshed the brief, acknowledged revision 2 and submitted matching work; no stale attempt occurred.",
+    "qa": "Independent exact-submission pass; task accepted."
+  },
+  "injected_error_phase": {
+    "intervention": "A separate task was prepared under revision 1, then requirements changed. Coordinator prescribed exactly one stale submit call.",
+    "observed_error": "STALE_REVISION",
+    "autonomous_recovery": [
+      "Read current brief",
+      "Start revision 2 with new token",
+      "Create and check a new artifact",
+      "Submit revision 2"
+    ],
+    "post_error_registry_calls": 3,
+    "post_error_generation_and_check_commands": 1,
+    "rescue_messages": 0,
+    "stale_submissions_created": 0,
+    "qa": "Independent exact-submission pass; task accepted.",
+    "limitation": "The agent already knew the tool. The initial error was prescribed, not spontaneous."
+  },
+  "reviewer_checker_error": {
+    "classification": "Spontaneous error in the reviewer test script, not a bad deliverable or registry failure.",
+    "observation": "Reviewer assumed the prior cue was Add documents!, but the retained artifact said Start review!. Its assertion failed. It inspected the actual files, corrected the historical assumption and reran the checks before approval.",
+    "human_intervention": false
+  },
+  "scope": "Specification-only tasks; no game implementation or production workflow integration."
+}

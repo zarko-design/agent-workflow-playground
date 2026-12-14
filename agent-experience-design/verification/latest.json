@@ -1,0 +1,71 @@
+{
+  "evidence_type": "local software/export verification, not a live-agent experiment",
+  "verified_at_utc": "2026-12-14T20:04:55+00:00",
+  "python": "3.9.6",
+  "sqlite": "3.51.0",
+  "network_used": false,
+  "agents_launched": false,
+  "software": {
+    "versions": {
+      "baseline": {
+        "tests_passed": 39,
+        "test_log": "baseline-tests.txt",
+        "synthetic_demo_steps": 20,
+        "demo_final_status": "done",
+        "demo_expected_rejections": {
+          "STALE_REVISION": 2,
+          "OUTDATED_SUBMISSION": 2,
+          "QA_APPROVAL_REQUIRED": 1
+        },
+        "demo_database_disposed": true,
+        "cli_sha256": "8da2bc4f294ce252c319eadec7731bd59d5dd5416eb2eeacafe6bf52f0461b9e"
+      },
+      "contextual_help": {
+        "tests_passed": 39,
+        "test_log": "contextual_help-tests.txt",
+        "synthetic_demo_steps": 20,
+        "demo_final_status": "done",
+        "demo_expected_rejections": {
+          "STALE_REVISION": 2,
+          "OUTDATED_SUBMISSION": 2,
+          "QA_APPROVAL_REQUIRED": 1
+        },
+        "demo_database_disposed": true,
+        "cli_sha256": "82c80dc44f1a82a9afe68d0aef7080d26525fe86a9a79116708bcd4d5eb2c0dd"
+      }
+    },
+    "core_ast_identical_excluding_help_and_parser": true,
+    "argument_contracts_identical": true,
+    "unchanged_help_commands": [
+      "init",
+      "list",
+      "create",
+      "show",
+      "brief",
+      "history",
+      "start",
+      "resume",
+      "check",
+      "accept",
+      "revise",
+      "rework"
+    ],
+    "inline_example_validation_combinations": 8,
+    "help_snapshots_match_after_location_normalization": true
+  },
+  "exported_evidence": {
+    "csv_and_json_match": true,
+    "help_ledger_entries": 19,
+    "aggregate_counts_match": true,
+    "observed_decision_rows_verified": 16,
+    "historical_report_schemas_checked": 4,
+    "historical_acceptance_sequences_checked": 2,
+    "stale_error_fixture_checked": true,
+    "historical_agents_rerun": false
+  },
+  "documentation": {
+    "relative_links_checked": 39,
+    "architecture_sources_match": true
+  },
+  "status": "passed"
+}

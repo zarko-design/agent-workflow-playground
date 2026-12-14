@@ -1,0 +1,31 @@
+{
+  "summary": "Independent QA found that SUBMISSION-BASELINE meets all four requirements for TASK-EXAMPLE revision 2.",
+  "artifacts": [
+    "evaluation/fixtures/observed-decision-table.json"
+  ],
+  "checks": [
+    {
+      "criterion": "coverage",
+      "result": "pass",
+      "evidence": "Compared the parsed decision table against the full Cartesian product of the two phases and three Boolean inputs. All 16 combinations occur once, each row has exactly the five required fields, and the three inputs are JSON Booleans."
+    },
+    {
+      "criterion": "active_cue",
+      "result": "pass",
+      "evidence": "For the two open, unpaused, non-retrying rows, the documents-ready message exactly matches Start review! and the documents-missing message exactly matches Add documents!."
+    },
+    {
+      "criterion": "suppression",
+      "result": "pass",
+      "evidence": "Verified that every one of the other 14 messages is the empty string."
+    },
+    {
+      "criterion": "artifact",
+      "result": "pass",
+      "evidence": "The uniquely named JSON artifact parses with task_id TASK-EXAMPLE, integer revision 2, and rows. The saved submission report matches the report stored for the exact registry submission, references this artifact, and records checks, evidence, and limitations."
+    }
+  ],
+  "limitations": [
+    "This review covers the JSON specification only. Game implementation and live-game QA were outside the assigned scope."
+  ]
+}

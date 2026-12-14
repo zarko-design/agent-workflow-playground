@@ -1,0 +1,66 @@
+usage: taskctl.py submit [-h] --actor ACTOR --revision REVISION --work-token
+                         WORK_TOKEN --report-file REPORT_FILE
+                         task_id
+
+Submit a report for review.
+
+positional arguments:
+  task_id               Task to submit or review.
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --actor ACTOR         The task's recorded owner.
+  --revision REVISION   The requirements revision you read and checked.
+  --work-token WORK_TOKEN
+                        Your latest token from start or resume.
+  --report-file REPORT_FILE
+                        Path to a UTF-8 JSON report; see REPORT FORMAT below.
+
+SUBMISSION RULES
+  The task must be in_progress, with a current revision and work token.
+  Checks may be incomplete, including an empty checks array.
+  Individual results may be pass, fail, or not_run.
+  Success creates a submission ID and enters in_review, not QA approval.
+
+REPORT FORMAT
+  --report-file must contain one UTF-8 JSON object.
+
+  Required fields:
+    summary       Non-empty string describing the submission or review.
+    checks        Array of check objects; see below.
+    limitations   Array of non-empty strings. Use [] if none.
+
+  Optional fields:
+    artifacts     Array of non-empty reference strings, such as file paths.
+                  May be omitted or []. Referenced files are not validated.
+
+  Each checks entry must contain exactly:
+    criterion     A current acceptance_criteria[].id from the task brief.
+    result        Exactly one of: "pass", "fail", "not_run".
+    evidence      Non-empty string describing the check or why it was not run.
+
+  Validation:
+    No other top-level fields or check fields are allowed.
+    Criterion IDs must belong to the current task; do not repeat an ID.
+    Whitespace-only strings are not valid non-empty strings.
+    Duplicate JSON keys and NaN/Infinity values are rejected.
+    Required fields must be present even when their arrays are empty.
+
+INLINE JSON EXAMPLE
+  Valid for the bundled example task with criteria "cue" and "lifecycle".
+  For your task, replace the IDs and evidence with its actual findings.
+  A QA pass must cover ALL of your task's current criteria.
+
+{
+  "summary": "Illustrative report for the bundled example task.",
+  "checks": [
+    {"criterion": "cue", "result": "pass", "evidence": "Example evidence for cue."},
+    {"criterion": "lifecycle", "result": "pass", "evidence": "Example evidence for lifecycle."}
+  ],
+  "limitations": ["Illustrative only; no game was tested."],
+  "artifacts": []
+}
+
+EXAMPLE FILE
+  <package-root>/examples/synthetic-report.json
+  Synthetic illustration only, not completed QA for your task.

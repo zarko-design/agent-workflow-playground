@@ -1,0 +1,20 @@
+{
+  "ok": false,
+  "schema_version": 1,
+  "operation": "submit",
+  "error": {
+    "code": "STALE_REVISION",
+    "message": "The supplied revision is not the current task revision.",
+    "details": {
+      "task_id": "TASK-EXAMPLE",
+      "supplied_revision": 1,
+      "current_revision": 2,
+      "status": "changes_requested"
+    },
+    "recovery": [
+      "Stop work and read the current brief with brief or show.",
+      "Reconcile the changed requirements; do not retry by changing only the revision number.",
+      "The owner must start the revised work before editing or submitting; reviewers must inspect the current submission."
+    ]
+  }
+}

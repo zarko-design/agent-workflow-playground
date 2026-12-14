@@ -1,0 +1,5 @@
+condition,role,help_calls,source_reads,readme_queries,example_file_reads,registry_calls,errors,retries_after_errors,clarification_requests,outcome
+baseline,implementer,6,1,2,1,6,0,0,0,completed and independently reviewed
+contextual_help,implementer,7,0,0,0,8,0,0,0,completed and independently reviewed
+baseline,reviewer,2,0,2,0,4,0,0,0,exact-submission review passed
+contextual_help,reviewer,4,0,1,0,5,0,0,0,exact-submission review passed

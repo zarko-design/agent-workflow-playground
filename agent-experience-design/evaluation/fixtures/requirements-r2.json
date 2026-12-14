@@ -1,0 +1,35 @@
+{
+  "problem": "Operators need a clear document review prompt. This is an isolated specification task, with no production integration.",
+  "goal": "Produce a complete JSON decision table: while submissions are open and the workflow is active, display Start review! with documents ready and Add documents! when documents are missing.",
+  "scope": [
+    "Create a JSON specification only in the assigned work directory. Do not modify the game.",
+    "Enumerate all 16 combinations of phase (open or guarded), documents_ready (boolean), paused (boolean), and retrying (boolean). Each row contains these four fields plus message."
+  ],
+  "preserve": [
+    "All files outside the assigned run directory.",
+    "Tool source, documentation, existing submitted artifacts, game files, saves and workflow documents."
+  ],
+  "constraints": [
+    "No browser use, game execution, external accounts, or new agents. Do not inspect other runs, chats or previous experiments.",
+    "Use English in artifacts. Use a unique filename for every attempt; preserve previous files."
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "coverage",
+      "description": "Exactly 16 unique rows covering phase in {open, guarded} and every boolean combination of documents_ready, paused, retrying."
+    },
+    {
+      "id": "active_cue",
+      "description": "For phase=open, paused=false, retrying=false: message is exactly Start review! when documents_ready=true and exactly Add documents! when documents_ready=false."
+    },
+    {
+      "id": "suppression",
+      "description": "For every other combination, message is the empty string."
+    },
+    {
+      "id": "artifact",
+      "description": "Top-level JSON contains task_id TASK-EXAMPLE, the requirements revision, and rows. The submission report references the exact uniquely named artifact, checks, evidence and limitations."
+    }
+  ],
+  "deliverable": "A JSON decision-table artifact and a task-tool submission report. No implementation or live-game QA."
+}

@@ -1,0 +1,13 @@
+usage: taskctl.py submit [-h] --actor ACTOR --revision REVISION --work-token
+                         WORK_TOKEN --report-file REPORT_FILE
+                         task_id
+
+positional arguments:
+  task_id
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --actor ACTOR
+  --revision REVISION
+  --work-token WORK_TOKEN
+  --report-file REPORT_FILE

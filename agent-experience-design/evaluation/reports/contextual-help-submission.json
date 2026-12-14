@@ -1,0 +1,31 @@
+{
+  "summary": "document review prompt decision table for TASK-EXAMPLE revision 2.",
+  "checks": [
+    {
+      "criterion": "coverage",
+      "result": "pass",
+      "evidence": "Parsed exactly 16 unique rows with the five specified fields and strict boolean values. The input tuples match the full Cartesian product."
+    },
+    {
+      "criterion": "active_cue",
+      "result": "pass",
+      "evidence": "The two open, unpaused, non-retrying rows contain exactly Start review! when with documents ready and Add documents! when when documents are missing."
+    },
+    {
+      "criterion": "suppression",
+      "result": "pass",
+      "evidence": "Each of the other 14 rows contains an empty message."
+    },
+    {
+      "criterion": "artifact",
+      "result": "pass",
+      "evidence": "observed-decision-table.json parses as JSON with task_id TASK-EXAMPLE, integer revision 2, and rows."
+    }
+  ],
+  "limitations": [
+    "Verification covered the JSON specification only. Game implementation and live-game QA were outside the assigned scope."
+  ],
+  "artifacts": [
+    "evaluation/fixtures/observed-decision-table.json"
+  ]
+}

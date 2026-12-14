@@ -1,0 +1,31 @@
+{
+  "summary": "Independent review of TASK-EXAMPLE revision 2 submission SUBMISSION-CONTEXTUAL-HELP. All four acceptance criteria passed.",
+  "checks": [
+    {
+      "criterion": "coverage",
+      "result": "pass",
+      "evidence": "Parsed 16 rows with exactly the five required fields and strict JSON booleans. The 16 unique state tuples match the complete product of both phases and all three booleans."
+    },
+    {
+      "criterion": "active_cue",
+      "result": "pass",
+      "evidence": "The open, unpaused, non-retrying row with documents ready says exactly Start review! and the corresponding row when documents are missing says exactly Add documents!"
+    },
+    {
+      "criterion": "suppression",
+      "result": "pass",
+      "evidence": "All 14 other state tuples have message equal to the empty JSON string."
+    },
+    {
+      "criterion": "artifact",
+      "result": "pass",
+      "evidence": "The exact current registry submission references the uniquely named decision table. The table contains task_id TASK-EXAMPLE, integer revision 2 and rows. The registry report matches the submitted report file and covers all four criteria with evidence and a scope limitation."
+    }
+  ],
+  "limitations": [
+    "Review covered the JSON specification and its registry submission. Game execution and live-game testing were outside scope."
+  ],
+  "artifacts": [
+    "evaluation/fixtures/observed-decision-table.json"
+  ]
+}

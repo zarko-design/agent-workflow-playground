@@ -1,0 +1,44 @@
+test_cli_argument_errors_are_json (test_taskctl.CLITests) ... ok
+test_cli_database_path_required (test_taskctl.CLITests) ... ok
+test_cli_invalid_json_files_are_actionable (test_taskctl.CLITests) ... ok
+test_cli_roundtrip_persists_across_processes (test_taskctl.CLITests) ... ok
+test_cli_stale_start_and_resume_are_structured (test_taskctl.CLITests) ... ok
+test_demonstration_replays_failures_and_recovery (test_taskctl.CLITests) ... ok
+test_accept_requires_current_qa_pass (test_taskctl.ProtocolTests) ... ok
+test_actor_checks_for_owner_reviewer_and_coordinator (test_taskctl.ProtocolTests) ... ok
+test_changing_only_revision_does_not_acknowledge_new_brief (test_taskctl.ProtocolTests) ... ok
+test_database_busy_has_actionable_error (test_taskctl.ProtocolTests) ... ok
+test_database_transaction_rolls_back_partial_operation (test_taskctl.ProtocolTests) ... ok
+test_done_is_terminal (test_taskctl.ProtocolTests) ... ok
+test_duplicate_reviews_do_not_overwrite_evidence (test_taskctl.ProtocolTests) ... ok
+test_duplicate_task_id_does_not_replace_existing_task (test_taskctl.ProtocolTests) ... ok
+test_happy_path_start_resume_submission_review_accept (test_taskctl.ProtocolTests) ... ok
+test_init_is_idempotent_and_preserves_tasks (test_taskctl.ProtocolTests) ... ok
+test_init_refuses_foreign_database_without_modifying_it (test_taskctl.ProtocolTests) ... ok
+test_invalid_briefs_and_reports (test_taskctl.ProtocolTests) ... ok
+test_invalid_start_resume_submit_transitions (test_taskctl.ProtocolTests) ... ok
+test_lost_token_recovery_requires_coordinator_rework (test_taskctl.ProtocolTests) ... ok
+test_missing_database_not_implicitly_created (test_taskctl.ProtocolTests) ... ok
+test_outdated_qa_approval_cannot_accept_new_submission (test_taskctl.ProtocolTests) ... ok
+test_outdated_review_rejected_even_with_current_revision (test_taskctl.ProtocolTests) ... ok
+test_owner_cannot_be_own_reviewer (test_taskctl.ProtocolTests) ... ok
+test_persistent_state_and_structured_handoff (test_taskctl.ProtocolTests) ... ok
+test_rejections_do_not_mutate_state_or_history (test_taskctl.ProtocolTests) ... ok
+test_requirement_revision_invalidates_existing_approval (test_taskctl.ProtocolTests) ... ok
+test_resume_rotates_token_and_rejects_old_attempt (test_taskctl.ProtocolTests) ... ok
+test_review_pass_requires_all_criteria_pass_and_evidence (test_taskctl.ProtocolTests) ... ok
+test_review_rejection_allows_new_submission_same_revision (test_taskctl.ProtocolTests) ... ok
+test_revision_checked_before_qa_review (test_taskctl.ProtocolTests) ... ok
+test_revision_checked_before_resume_check_and_submit (test_taskctl.ProtocolTests) ... ok
+test_revision_checked_before_start (test_taskctl.ProtocolTests) ... ok
+test_schema_version_and_corruption_errors (test_taskctl.ProtocolTests) ... ok
+test_simultaneous_revisions_reject_lost_update (test_taskctl.ProtocolTests) ... ok
+test_simultaneous_starts_have_one_winner (test_taskctl.ProtocolTests) ... ok
+test_submission_and_review_records_remain_immutable_in_history (test_taskctl.ProtocolTests) ... ok
+test_submission_cannot_cross_task_boundary (test_taskctl.ProtocolTests) ... ok
+test_unknown_task_and_submission_errors (test_taskctl.ProtocolTests) ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 6.029s
+
+OK

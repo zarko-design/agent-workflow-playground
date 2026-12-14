@@ -1,0 +1,116 @@
+[
+  {
+    "condition": "baseline",
+    "role": "implementer",
+    "help_sequence": 1,
+    "command": "global"
+  },
+  {
+    "condition": "baseline",
+    "role": "implementer",
+    "help_sequence": 2,
+    "command": "brief"
+  },
+  {
+    "condition": "baseline",
+    "role": "implementer",
+    "help_sequence": 3,
+    "command": "start"
+  },
+  {
+    "condition": "baseline",
+    "role": "implementer",
+    "help_sequence": 4,
+    "command": "resume"
+  },
+  {
+    "condition": "baseline",
+    "role": "implementer",
+    "help_sequence": 5,
+    "command": "check"
+  },
+  {
+    "condition": "baseline",
+    "role": "implementer",
+    "help_sequence": 6,
+    "command": "submit"
+  },
+  {
+    "condition": "contextual_help",
+    "role": "implementer",
+    "help_sequence": 1,
+    "command": "global"
+  },
+  {
+    "condition": "contextual_help",
+    "role": "implementer",
+    "help_sequence": 2,
+    "command": "show"
+  },
+  {
+    "condition": "contextual_help",
+    "role": "implementer",
+    "help_sequence": 3,
+    "command": "brief"
+  },
+  {
+    "condition": "contextual_help",
+    "role": "implementer",
+    "help_sequence": 4,
+    "command": "start"
+  },
+  {
+    "condition": "contextual_help",
+    "role": "implementer",
+    "help_sequence": 5,
+    "command": "resume"
+  },
+  {
+    "condition": "contextual_help",
+    "role": "implementer",
+    "help_sequence": 6,
+    "command": "check"
+  },
+  {
+    "condition": "contextual_help",
+    "role": "implementer",
+    "help_sequence": 7,
+    "command": "submit"
+  },
+  {
+    "condition": "baseline",
+    "role": "reviewer",
+    "help_sequence": 1,
+    "command": "global"
+  },
+  {
+    "condition": "baseline",
+    "role": "reviewer",
+    "help_sequence": 2,
+    "command": "review"
+  },
+  {
+    "condition": "contextual_help",
+    "role": "reviewer",
+    "help_sequence": 1,
+    "command": "global"
+  },
+  {
+    "condition": "contextual_help",
+    "role": "reviewer",
+    "help_sequence": 2,
+    "command": "show"
+  },
+  {
+    "condition": "contextual_help",
+    "role": "reviewer",
+    "help_sequence": 3,
+    "command": "brief"
+  },
+  {
+    "condition": "contextual_help",
+    "role": "reviewer",
+    "help_sequence": 4,
+    "command": "review"
+  }
+]

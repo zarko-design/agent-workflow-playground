@@ -1,0 +1,12 @@
+{
+  "problem": "The original prompt asks operators to start review before the documents are ready.",
+  "goal": "Show Start review only within document readiness; otherwise show Add documents.",
+  "scope": ["Contextual review prompt only"],
+  "preserve": ["Settings", "Timing", "Layouts", "Saved records"],
+  "constraints": ["Illustrative isolated task; do not edit the actual game."],
+  "acceptance_criteria": [
+    {"id": "cue", "description": "During the opening, show Start review with documents ready and Add documents when documents are missing."},
+    {"id": "lifecycle", "description": "Hide the cue during pause and retry."}
+  ],
+  "deliverable": "A submission report with evidence and limitations."
+}

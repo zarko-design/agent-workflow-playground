@@ -1,0 +1,117 @@
+{
+  "evidence_type": "Sanitized accepted-operation history from separate historical registries; IDs scoped per condition. Read-only calls and rejected requests are not stored here.",
+  "conditions": [
+    {
+      "condition": "baseline",
+      "final_status": "done",
+      "requirements_revision": 2,
+      "current_submission": "CURRENT-CANDIDATE",
+      "reviewed_submission": "CURRENT-CANDIDATE",
+      "review_verdict": "pass",
+      "accepted_events": [
+        {
+          "sequence": 1,
+          "revision": 1,
+          "actor_role": "coordinator",
+          "action": "created"
+        },
+        {
+          "sequence": 2,
+          "revision": 1,
+          "actor_role": "implementer",
+          "action": "started"
+        },
+        {
+          "sequence": 3,
+          "revision": 2,
+          "actor_role": "coordinator",
+          "action": "revise"
+        },
+        {
+          "sequence": 4,
+          "revision": 2,
+          "actor_role": "implementer",
+          "action": "started"
+        },
+        {
+          "sequence": 5,
+          "revision": 2,
+          "actor_role": "implementer",
+          "action": "submitted",
+          "submission": "CURRENT-CANDIDATE"
+        },
+        {
+          "sequence": 6,
+          "revision": 2,
+          "actor_role": "reviewer",
+          "action": "reviewed",
+          "submission": "CURRENT-CANDIDATE",
+          "verdict": "pass"
+        },
+        {
+          "sequence": 7,
+          "revision": 2,
+          "actor_role": "coordinator",
+          "action": "accepted",
+          "submission": "CURRENT-CANDIDATE"
+        }
+      ]
+    },
+    {
+      "condition": "contextual_help",
+      "final_status": "done",
+      "requirements_revision": 2,
+      "current_submission": "CURRENT-CANDIDATE",
+      "reviewed_submission": "CURRENT-CANDIDATE",
+      "review_verdict": "pass",
+      "accepted_events": [
+        {
+          "sequence": 1,
+          "revision": 1,
+          "actor_role": "coordinator",
+          "action": "created"
+        },
+        {
+          "sequence": 2,
+          "revision": 1,
+          "actor_role": "implementer",
+          "action": "started"
+        },
+        {
+          "sequence": 3,
+          "revision": 2,
+          "actor_role": "coordinator",
+          "action": "revise"
+        },
+        {
+          "sequence": 4,
+          "revision": 2,
+          "actor_role": "implementer",
+          "action": "started"
+        },
+        {
+          "sequence": 5,
+          "revision": 2,
+          "actor_role": "implementer",
+          "action": "submitted",
+          "submission": "CURRENT-CANDIDATE"
+        },
+        {
+          "sequence": 6,
+          "revision": 2,
+          "actor_role": "reviewer",
+          "action": "reviewed",
+          "submission": "CURRENT-CANDIDATE",
+          "verdict": "pass"
+        },
+        {
+          "sequence": 7,
+          "revision": 2,
+          "actor_role": "coordinator",
+          "action": "accepted",
+          "submission": "CURRENT-CANDIDATE"
+        }
+      ]
+    }
+  ]
+}

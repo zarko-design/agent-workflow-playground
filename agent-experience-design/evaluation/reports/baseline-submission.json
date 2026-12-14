@@ -1,0 +1,31 @@
+{
+  "summary": "Verified the document review prompt decision table for task TASK-EXAMPLE, requirements revision 2.",
+  "artifacts": [
+    "evaluation/fixtures/observed-decision-table.json"
+  ],
+  "checks": [
+    {
+      "criterion": "coverage",
+      "result": "pass",
+      "evidence": "Parsed the saved JSON and compared its 16 unique rows with the full set of valid combinations. Each row has all five required fields, with Boolean values for documents_ready, paused, and retrying."
+    },
+    {
+      "criterion": "active_cue",
+      "result": "pass",
+      "evidence": "The open, unpaused, non-retrying row with documents ready contains exactly 'Start review!'. The corresponding row when documents are missing contains exactly 'Add documents!'."
+    },
+    {
+      "criterion": "suppression",
+      "result": "pass",
+      "evidence": "Each of the other 14 rows contains the empty string."
+    },
+    {
+      "criterion": "artifact",
+      "result": "pass",
+      "evidence": "The saved artifact at evaluation/fixtures/observed-decision-table.json parses as JSON and contains task_id TASK-EXAMPLE, integer revision 2, and rows. This report records verification evidence and scope limitations."
+    }
+  ],
+  "limitations": [
+    "Verification covers the specification JSON only. Game implementation and live gameplay QA were outside the task scope."
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "task_id": "TASK-EXAMPLE",
+  "revision": 2,
+  "rows": [
+    {
+      "phase": "open",
+      "documents_ready": false,
+      "paused": false,
+      "retrying": false,
+      "message": "Add documents!"
+    },
+    {
+      "phase": "open",
+      "documents_ready": false,
+      "paused": false,
+      "retrying": true,
+      "message": ""
+    },
+    {
+      "phase": "open",
+      "documents_ready": false,
+      "paused": true,
+      "retrying": false,
+      "message": ""
+    },
+    {
+      "phase": "open",
+      "documents_ready": false,
+      "paused": true,
+      "retrying": true,
+      "message": ""
+    },
+    {
+      "phase": "open",
+      "documents_ready": true,
+      "paused": false,
+      "retrying": false,
+      "message": "Start review!"
+    },
+    {
+      "phase": "open",
+      "documents_ready": true,
+      "paused": false,
+      "retrying": true,
+      "message": ""
+    },
+    {
+      "phase": "open",
+      "documents_ready": true,
+      "paused": true,
+      "retrying": false,
+      "message": ""
+    },
+    {
+      "phase": "open",
+      "documents_ready": true,
+      "paused": true,
+      "retrying": true,
+      "message": ""
+    },
+    {
+      "phase": "guarded",
+      "documents_ready": false,
+      "paused": false,
+      "retrying": false,
+      "message": ""
+    },
+    {
+      "phase": "guarded",
+      "documents_ready": false,
+      "paused": false,
+      "retrying": true,
+      "message": ""
+    },
+    {
+      "phase": "guarded",
+      "documents_ready": false,
+      "paused": true,
+      "retrying": false,
+      "message": ""
+    },
+    {
+      "phase": "guarded",
+      "documents_ready": false,
+      "paused": true,
+      "retrying": true,
+      "message": ""
+    },
+    {
+      "phase": "guarded",
+      "documents_ready": true,
+      "paused": false,
+      "retrying": false,
+      "message": ""
+    },
+    {
+      "phase": "guarded",
+      "documents_ready": true,
+      "paused": false,
+      "retrying": true,
+      "message": ""
+    },
+    {
+      "phase": "guarded",
+      "documents_ready": true,
+      "paused": true,
+      "retrying": false,
+      "message": ""
+    },
+    {
+      "phase": "guarded",
+      "documents_ready": true,
+      "paused": true,
+      "retrying": true,
+      "message": ""
+    }
+  ]
+}

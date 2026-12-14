@@ -1,0 +1,15 @@
+flowchart TD
+    H[Human designer] -->|scope, constraints, evaluation criteria| C[Coordinator agent]
+    C -->|task assignment and continuation| I[Implementer agent]
+    I -->|result or blocker| C
+    C -->|specific submission to review| Q[Independent reviewer agent]
+    Q -->|verdict and findings| C
+    C -->|create, revise, rework, accept| T[Task CLI]
+    I -->|read, start, resume, submit| T
+    Q -->|read and review| T
+    T -->|structured state or actionable error| C
+    T -->|structured state or actionable error| I
+    T -->|structured state or actionable error| Q
+    T <--> D[(SQLite task registry)]
+    I -->|writes| F[Shared JSON artifacts]
+    F -->|independently inspected| Q

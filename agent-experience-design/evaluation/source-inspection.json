@@ -1,0 +1,8 @@
+{
+  "baseline_implementer_source_reads": 1,
+  "contextual_help_implementer_source_reads": 0,
+  "reviewer_source_reads_in_both_conditions": 0,
+  "observed_baseline_command": "rg -n -C 5 'def validate_report|artifacts.*list|artifact.*path|limitations.*list' tool/taskctl.py tool/README.md",
+  "definition": "One command reading/searching implementation contents counts as one source read, regardless of lines returned. Executing the CLI and listing filenames do not count.",
+  "scope": "Source reading occurred, but necessity was not established."
+}

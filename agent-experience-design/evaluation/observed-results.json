@@ -1,0 +1,104 @@
+{
+  "evidence_type": "historical live-agent observation, sanitized summary",
+  "sample": {
+    "conditions": 2,
+    "agents_per_condition": 2,
+    "fresh_sessions": 4,
+    "repetitions_per_role_per_condition": 1
+  },
+  "configuration": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "high",
+    "fresh_context": true,
+    "effective_settings_checked": true
+  },
+  "roles": [
+    {
+      "condition": "baseline",
+      "role": "implementer",
+      "help_calls": 6,
+      "source_reads": 1,
+      "readme_queries": 2,
+      "example_file_reads": 1,
+      "registry_calls": 6,
+      "errors": 0,
+      "retries_after_errors": 0,
+      "clarification_requests": 0,
+      "outcome": "completed and independently reviewed"
+    },
+    {
+      "condition": "contextual_help",
+      "role": "implementer",
+      "help_calls": 7,
+      "source_reads": 0,
+      "readme_queries": 0,
+      "example_file_reads": 0,
+      "registry_calls": 8,
+      "errors": 0,
+      "retries_after_errors": 0,
+      "clarification_requests": 0,
+      "outcome": "completed and independently reviewed"
+    },
+    {
+      "condition": "baseline",
+      "role": "reviewer",
+      "help_calls": 2,
+      "source_reads": 0,
+      "readme_queries": 2,
+      "example_file_reads": 0,
+      "registry_calls": 4,
+      "errors": 0,
+      "retries_after_errors": 0,
+      "clarification_requests": 0,
+      "outcome": "exact-submission review passed"
+    },
+    {
+      "condition": "contextual_help",
+      "role": "reviewer",
+      "help_calls": 4,
+      "source_reads": 0,
+      "readme_queries": 1,
+      "example_file_reads": 0,
+      "registry_calls": 5,
+      "errors": 0,
+      "retries_after_errors": 0,
+      "clarification_requests": 0,
+      "outcome": "exact-submission review passed"
+    }
+  ],
+  "condition_totals": {
+    "baseline": {
+      "help_calls": 8,
+      "source_reads": 1,
+      "readme_queries": 4,
+      "example_file_reads": 1,
+      "registry_calls": 10,
+      "errors": 0,
+      "retries_after_errors": 0,
+      "clarification_requests": 0
+    },
+    "contextual_help": {
+      "help_calls": 11,
+      "source_reads": 0,
+      "readme_queries": 1,
+      "example_file_reads": 0,
+      "registry_calls": 13,
+      "errors": 0,
+      "retries_after_errors": 0,
+      "clarification_requests": 0
+    }
+  },
+  "task_outcomes": {
+    "baseline": "QA passed; accepted",
+    "contextual_help": "QA passed; accepted"
+  },
+  "final_artifacts_byte_identical": true,
+  "no_forced_errors_in_this_comparison": true,
+  "limitations": [
+    "One stochastic sample per role and condition; not a causal or statistically powered estimate.",
+    "Run paths and opaque IDs differed; task content and normalized role instructions matched.",
+    "Shared-filesystem isolation was instructed rather than security-enforced.",
+    "No runtime, cost, token-use or production-impact claim is supported."
+  ],
+  "provenance": "Counts were extracted from recorded public tool calls/results and checked against the saved evaluation summary. Private conversation logs, session identifiers and host paths are not distributed."
+}
